@@ -1,0 +1,381 @@
+{
+  "info": {
+    "_postman_id": "94d1a779-7d99-448a-9188-3fbed4854b9d",
+    "name": "CardsMBB - Credit Card Management System",
+    "description": "Complete API collection for Maybank Credit Card Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "11559329",
+    "_collection_link": "https://go.postman.co/collection/11559329-94d1a779-7d99-448a-9188-3fbed4854b9d?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Card Management",
+      "item": [
+        {
+          "name": "Issue New Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cardHolderName\": \"John Doe\",\n  \"cardType\": \"PLATINUM\",\n  \"creditScore\": 720,\n  \"email\": \"john.doe@example.com\",\n  \"phoneNumber\": \"+60123456789\",\n  \"status\": \"ACTIVE\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/cards/issue",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "issue"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Card Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/{{cardNumber}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "{{cardNumber}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Card Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/{{cardNumber}}",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "{{cardNumber}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Block Card",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/{{cardNumber}}/block?reason=Lost card",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "{{cardNumber}}",
+                "block"
+              ],
+              "query": [
+                {
+                  "key": "reason",
+                  "value": "Lost card"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unblock Card",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/{{cardNumber}}/block?reason=Lost card",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "{{cardNumber}}",
+                "block"
+              ],
+              "query": [
+                {
+                  "key": "reason",
+                  "value": "Lost card"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2. Transaction Management",
+      "item": [
+        {
+          "name": "Make Purchase",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/purchase?cardNumber={{cardNumber}}&amount=250.50&merchantName=Giant Supermarket&merchantCategory=GROCERY&description=Weekly grocery shopping",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "purchase"
+              ],
+              "query": [
+                {
+                  "key": "cardNumber",
+                  "value": "{{cardNumber}}"
+                },
+                {
+                  "key": "amount",
+                  "value": "250.50"
+                },
+                {
+                  "key": "merchantName",
+                  "value": "Giant Supermarket"
+                },
+                {
+                  "key": "merchantCategory",
+                  "value": "GROCERY"
+                },
+                {
+                  "key": "description",
+                  "value": "Weekly grocery shopping"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Make Payment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/payment?cardNumber={{cardNumber}}&amount=1000.00&description=Monthly payment",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "payment"
+              ],
+              "query": [
+                {
+                  "key": "cardNumber",
+                  "value": "{{cardNumber}}"
+                },
+                {
+                  "key": "amount",
+                  "value": "1000.00"
+                },
+                {
+                  "key": "description",
+                  "value": "Monthly payment"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Transaction History - Page 1 (Pagination)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/{{cardNumber}}/transactions?page=0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "{{cardNumber}}",
+                "transactions"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get failed transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/{{cardNumber}}/transactions?page=0",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "{{cardNumber}}",
+                "transactions"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Transaction History - Page 2 (Pagination)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/{{cardNumber}}/transactions?page=1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "{{cardNumber}}",
+                "transactions"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3. Analytics & Reporting",
+      "item": [
+        {
+          "name": "Get Monthly Spending",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/{{cardNumber}}/monthly-spending",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "{{cardNumber}}",
+                "monthly-spending"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Spending by Category",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/{{cardNumber}}/spending-categories",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "{{cardNumber}}",
+                "spending-categories"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4. Nested API Calls (External Integrations)",
+      "item": [
+        {
+          "name": "Get Exchange Rates",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/cards/exchange-rates/USD",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "cards",
+                "exchange-rates",
+                "USD"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "cardNumber",
+      "value": ""
+    }
+  ]
+}
